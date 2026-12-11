@@ -34,5 +34,21 @@ const IMAGES = {
  "hair dryer": "images/canva/hair-dryer.jpg",
  "towel rack": "images/canva/towel-rack.jpg",
  "drain": "images/canva/drain.jpg",
- "scale": "images/canva/scale.jpg"
+ "scale": "images/canva/scale.jpg",
+ "flat sheet": "images/canva/flat-sheet.jpg",
+ "fitted sheet": "images/canva/fitted-sheet.jpg",
+ "pillow": "images/canva/pillow.jpg",
+ "pillowcase": "images/canva/pillowcase.jpg",
+ "duvet": "images/canva/duvet.jpg",
+ "duvet cover": "images/canva/duvet-cover.jpg",
+ "bedspread": "images/canva/bedspread.jpg",
+ "blanket": "images/canva/blanket.jpg",
+ "mattress": "images/canva/mattress.jpg",
+ "mattress protector": "images/canva/mattress-protector.jpg",
+ "bath towel": "images/canva/bath-towel.jpg",
+ "hand towel": "images/canva/hand-towel.jpg",
+ "washcloth": "images/canva/washcloth.jpg",
+ "bath mat": "images/canva/bath-mat.jpg",
+ "bathrobe": "images/canva/bathrobe.jpg",
+ "slippers": "images/canva/slippers.jpg"
 };
