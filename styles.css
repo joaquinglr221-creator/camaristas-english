@@ -180,3 +180,97 @@ main { max-width: 640px; margin: 0 auto; padding: 16px; padding-bottom: 60px; }
 /* ---- Resultados ---- */
 .result-score { font-size: 2.4rem; font-weight: 800; text-align: center; margin: 20px 0 6px; }
 .result-label { text-align: center; color: #6b5d4f; margin-bottom: 20px; }
+
+/* ---- Pestañas Frases / Vocabulario (en la barra de arriba) ---- */
+.tabs { display: flex; gap: 8px; margin-top: 12px; }
+.tab {
+  flex: 1;
+  text-align: center;
+  padding: 10px 8px;
+  border-radius: 12px;
+  font-weight: 700;
+  font-size: 0.98rem;
+  text-decoration: none;
+  color: #fff;
+  background: rgba(255,255,255,0.14);
+  box-shadow: 0 3px 0 rgba(0,0,0,0.25);
+  transition: transform 0.1s ease, box-shadow 0.1s ease;
+}
+.tab:active { transform: translateY(3px); box-shadow: 0 0 0 rgba(0,0,0,0.25); }
+.tab.active { background: #fff; color: #6b4f3b; box-shadow: 0 3px 0 #d9cbbd, 0 6px 10px rgba(0,0,0,0.2); }
+.topic-sub { display: block; margin-top: 4px; font-size: 0.8rem; opacity: 0.9; }
+
+a.btn { text-align: center; text-decoration: none; }
+.btn:disabled { opacity: 0.4; cursor: default; }
+.practice-row { display: flex; gap: 10px; margin: 8px 0 16px; }
+.practice-row .btn { margin-top: 0; }
+
+/* ---- Palabras de vocabulario ---- */
+.word-card {
+  display: flex;
+  gap: 12px;
+  background: #fff;
+  border-radius: 14px;
+  padding: 12px;
+  margin-bottom: 12px;
+  box-shadow: 0 3px 0 #e4ddd2, 0 4px 10px rgba(0,0,0,0.06);
+}
+.word-pic { flex-shrink: 0; width: 92px; height: 92px; border-radius: 12px; overflow: hidden; background: #f4f1ec; }
+.word-pic img, .flip-pic img, .quiz-pic img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.placeholder { display: flex; align-items: center; justify-content: center; }
+.word-pic.placeholder span { font-size: 2.4rem; opacity: 0.55; }
+.word-body { flex: 1; min-width: 0; }
+.word-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; }
+.word-en { font-size: 1.2rem; font-weight: 800; }
+.word-pron { color: #a8693f; font-size: 0.88rem; font-weight: 600; margin-top: 2px; }
+.word-es { color: #6b5d4f; font-size: 0.9rem; margin-top: 2px; }
+.word-ex { display: flex; gap: 8px; align-items: center; margin-top: 8px; padding-top: 8px; border-top: 1px dashed #e4ddd2; }
+.ex-en { font-size: 0.92rem; font-weight: 600; }
+.ex-es { font-size: 0.82rem; color: #6b5d4f; }
+.speak-btn.small { width: 34px; height: 34px; font-size: 0.95rem; }
+.speak-btn.big { width: 60px; height: 60px; font-size: 1.6rem; box-shadow: 0 3px 0 #d9cbbd; }
+
+/* ---- Tarjetas que se voltean (3D) ---- */
+.flip-scene { perspective: 1000px; margin: 8px 0 18px; }
+.flip-card {
+  position: relative;
+  height: 360px;
+  transform-style: preserve-3d;
+  transition: transform 0.55s cubic-bezier(.3,.7,.3,1);
+  cursor: pointer;
+}
+.flip-card.flipped { transform: rotateY(180deg); }
+.flip-face {
+  position: absolute;
+  inset: 0;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  border-radius: 20px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 20px;
+  text-align: center;
+}
+.flip-face.front { background: #fff; box-shadow: 0 7px 0 #e0d6c9, 0 14px 22px rgba(0,0,0,0.15); }
+.flip-face.back {
+  transform: rotateY(180deg);
+  background: linear-gradient(160deg, #4fa3e3, #2f7fc4);
+  color: #fff;
+  box-shadow: 0 7px 0 #1f5f96, 0 14px 22px rgba(0,0,0,0.2);
+}
+.flip-pic { width: 180px; height: 180px; border-radius: 16px; overflow: hidden; background: #f4f1ec; }
+.flip-pic.placeholder span { font-size: 5rem; opacity: 0.55; }
+.flip-es { font-size: 1.5rem; font-weight: 800; }
+.flip-hint { color: #a39888; font-size: 0.9rem; }
+.flip-en { font-size: 2rem; font-weight: 800; text-shadow: 0 2px 3px rgba(0,0,0,0.25); }
+.flip-face.back .word-pron { color: #fff; opacity: 0.9; font-size: 1rem; }
+.flip-face.back .speak-btn { background: #fff; }
+.flip-ex { font-size: 0.95rem; opacity: 0.95; max-width: 320px; }
+
+/* ---- Quiz de vocabulario ---- */
+.quiz-pic { width: 160px; height: 160px; border-radius: 14px; overflow: hidden; margin: 12px auto 0; background: #f4f1ec; }
+.quiz-pic.placeholder span { font-size: 4rem; opacity: 0.55; }
+.quiz-speak { display: block; margin: -4px auto 16px; }
