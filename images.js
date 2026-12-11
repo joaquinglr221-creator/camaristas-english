@@ -50,5 +50,19 @@ const IMAGES = {
  "washcloth": "images/canva/washcloth.jpg",
  "bath mat": "images/canva/bath-mat.jpg",
  "bathrobe": "images/canva/bathrobe.jpg",
- "slippers": "images/canva/slippers.jpg"
+ "slippers": "images/canva/slippers.jpg",
+ "shampoo": "images/canva/shampoo.jpg",
+ "conditioner": "images/canva/conditioner.jpg",
+ "body wash": "images/canva/body-wash.jpg",
+ "body lotion": "images/canva/body-lotion.jpg",
+ "bar of soap": "images/canva/bar-of-soap.jpg",
+ "toothbrush": "images/canva/toothbrush.jpg",
+ "toothpaste": "images/canva/toothpaste.jpg",
+ "mouthwash": "images/canva/mouthwash.jpg",
+ "shower cap": "images/canva/shower-cap.jpg",
+ "cotton swabs": "images/canva/cotton-swabs.jpg",
+ "cotton pads": "images/canva/cotton-pads.jpg",
+ "comb": "images/canva/comb.jpg",
+ "shaving kit": "images/canva/shaving-kit.jpg",
+ "sewing kit": "images/canva/sewing-kit.jpg"
 };
