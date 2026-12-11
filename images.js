@@ -21,5 +21,18 @@ const IMAGES = {
  "iron": "images/canva/iron.jpg",
  "ironing board": "images/canva/ironing-board.jpg",
  "trash can": "images/canva/trash-can.jpg",
- "key card": "images/canva/key-card.jpg"
+ "key card": "images/canva/key-card.jpg",
+ "sink": "images/canva/sink.jpg",
+ "faucet": "images/canva/faucet.jpg",
+ "mirror": "images/canva/mirror.jpg",
+ "shower": "images/canva/shower.jpg",
+ "shower curtain": "images/canva/shower-curtain.jpg",
+ "bathtub": "images/canva/bathtub.jpg",
+ "toilet": "images/canva/toilet.jpg",
+ "toilet paper": "images/canva/toilet-paper.jpg",
+ "tissues": "images/canva/tissues.jpg",
+ "hair dryer": "images/canva/hair-dryer.jpg",
+ "towel rack": "images/canva/towel-rack.jpg",
+ "drain": "images/canva/drain.jpg",
+ "scale": "images/canva/scale.jpg"
 };
