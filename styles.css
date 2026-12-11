@@ -14,7 +14,7 @@ body {
   z-index: 5;
   box-shadow: 0 2px 6px rgba(0,0,0,0.15);
 }
-.topbar-title { font-size: 1.2rem; font-weight: 700; }
+.topbar-title { font-size: 1.2rem; font-weight: 700; color: #fff; text-decoration: none; }
 
 main { max-width: 640px; margin: 0 auto; padding: 16px; padding-bottom: 60px; }
 
@@ -181,23 +181,25 @@ main { max-width: 640px; margin: 0 auto; padding: 16px; padding-bottom: 60px; }
 .result-score { font-size: 2.4rem; font-weight: 800; text-align: center; margin: 20px 0 6px; }
 .result-label { text-align: center; color: #6b5d4f; margin-bottom: 20px; }
 
-/* ---- Pestañas Frases / Vocabulario (en la barra de arriba) ---- */
-.tabs { display: flex; gap: 8px; margin-top: 12px; }
-.tab {
-  flex: 1;
-  text-align: center;
-  padding: 10px 8px;
-  border-radius: 12px;
-  font-weight: 700;
-  font-size: 0.98rem;
-  text-decoration: none;
-  color: #fff;
-  background: rgba(255,255,255,0.14);
-  box-shadow: 0 3px 0 rgba(0,0,0,0.25);
-  transition: transform 0.1s ease, box-shadow 0.1s ease;
+/* ---- Menú principal: recuadros grandes de Frases y Vocabulario ---- */
+.hero { text-align: center; margin: 14px 0 22px; }
+.hero h1 { font-size: 1.35rem; margin: 0 0 6px; color: #6b4f3b; }
+.hero p { margin: 0; color: #6b5d4f; font-size: 0.95rem; }
+.main-menu { display: grid; gap: 22px; perspective: 900px; }
+.topic-card.main-card {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  text-align: left;
+  padding: 26px 20px;
+  min-height: 140px;
 }
-.tab:active { transform: translateY(3px); box-shadow: 0 0 0 rgba(0,0,0,0.25); }
-.tab.active { background: #fff; color: #6b4f3b; box-shadow: 0 3px 0 #d9cbbd, 0 6px 10px rgba(0,0,0,0.2); }
+.main-card .topic-icon { flex-shrink: 0; width: 76px; height: 76px; margin: 0; font-size: 2.5rem; }
+.main-text { flex: 1; min-width: 0; }
+.main-card .topic-name { font-size: 1.35rem; }
+.main-card .topic-sub { font-size: 0.9rem; margin-top: 6px; }
+.main-arrow { font-size: 2.4rem; font-weight: 300; line-height: 1; opacity: 0.85; text-shadow: 0 1px 2px rgba(0,0,0,0.3); }
+.lesson-title + .intro { margin-top: 4px; }
 .topic-sub { display: block; margin-top: 4px; font-size: 0.8rem; opacity: 0.9; }
 
 a.btn { text-align: center; text-decoration: none; }

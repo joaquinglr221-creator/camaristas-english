@@ -147,8 +147,40 @@
 
   // ---------------- Frases ----------------
 
+  // Menú principal: dos recuadros grandes, Frases y Vocabulario.
   function renderHome() {
+    const totalWords = VOCAB.reduce((n, s) => n + s.words.length, 0);
+    const items = [
+      { hash: "frases", icon: "💬", title: "Frases de servicio", sub: `${TOPICS.length} temas, de la entrada a la despedida` },
+      { hash: "vocab", icon: "📚", title: "Vocabulario", sub: `${VOCAB.length} secciones · ${totalWords} palabras de la habitación` },
+    ];
     app.innerHTML = `
+      <section class="hero">
+        <h1>Housekeeping Service Excellence App</h1>
+        <p>Estudia a tu ritmo el inglés que usas en tu trabajo.</p>
+      </section>
+      <div class="main-menu">
+        ${items.map((it, i) => {
+          const [c1, c2, edge] = CARD_COLORS[i];
+          return `
+          <div class="topic-card main-card" data-hash="${it.hash}" style="--c1:${c1};--c2:${c2};--edge:${edge}">
+            <span class="topic-icon">${it.icon}</span>
+            <span class="main-text">
+              <span class="topic-name">${it.title}</span>
+              <span class="topic-sub">${it.sub}</span>
+            </span>
+            <span class="main-arrow">›</span>
+          </div>`;
+        }).join("")}
+      </div>
+    `;
+    bindMenu();
+  }
+
+  function renderTopics() {
+    app.innerHTML = `
+      <a class="back-link" href="#">← Inicio</a>
+      <div class="lesson-title">💬 Frases de servicio</div>
       <p class="intro">Elige un tema para estudiar frases en inglés que usas todos los días en tu trabajo.</p>
       ${menuGrid(TOPICS, "lesson/", "", null)}
     `;
@@ -159,7 +191,7 @@
     const topic = topicById(topicId);
     if (!topic) { location.hash = ""; return; }
     app.innerHTML = `
-      <a class="back-link" href="#">← Volver a temas</a>
+      <a class="back-link" href="#frases">← Volver a temas</a>
       <div class="lesson-title">${topic.icon} ${topic.title}</div>
       <p class="intro" style="margin-top:4px">Lee cada frase y toca 🔊 para escuchar la pronunciación.</p>
       ${topic.phrases.map((p) => `
@@ -179,6 +211,8 @@
 
   function renderVocabHome() {
     app.innerHTML = `
+      <a class="back-link" href="#">← Inicio</a>
+      <div class="lesson-title">📚 Vocabulario</div>
       <p class="intro">Todo lo que encuentras en la habitación, por sección. Toca una para ver las palabras con su foto y audio.</p>
       ${menuGrid(VOCAB, "vocab/", "v:", (s) => `${s.words.length} palabras`)}
     `;
@@ -351,14 +385,11 @@
 
   // ---------------- router ----------------
 
-  const tabs = document.querySelectorAll(".tab");
-
   function route() {
     const hash = location.hash.replace(/^#\/?/, "");
     const [view, param] = hash.split("/");
-    const inVocab = ["vocab", "cards", "vquiz"].includes(view);
-    tabs.forEach((t) => t.classList.toggle("active", (t.dataset.tab === "vocab") === inVocab));
     window.scrollTo(0, 0);
+    if (view === "frases") return renderTopics();
     if (view === "lesson" && param) return renderLesson(param);
     if (view === "quiz" && param) {
       const topic = topicById(param);
