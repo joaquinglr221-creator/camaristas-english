@@ -275,7 +275,10 @@
               <div class="flip-en">${esc(w.en)}</div>
               <div class="word-pron">🗣️ ${esc(w.pron)}</div>
               <button class="speak-btn big" data-speak="${esc(w.en)}">🔊</button>
-              <div class="flip-ex">${esc(w.ex)}</div>
+              <div class="flip-ex">
+                <button class="speak-btn ex-speak" data-speak="${esc(w.ex)}" aria-label="Escuchar la frase">🔊</button>
+                <span>${esc(w.ex)}</span>
+              </div>
             </div>
           </div>
         </div>
@@ -285,7 +288,8 @@
         </div>
       `;
       const card = app.querySelector("#card");
-      card.addEventListener("click", () => {
+      card.addEventListener("click", (e) => {
+        if (e.target.closest("[data-speak]")) return; // los botones 🔊 solo suenan, no voltean la tarjeta
         card.classList.toggle("flipped");
         if (card.classList.contains("flipped")) speak(w.en);
       });
